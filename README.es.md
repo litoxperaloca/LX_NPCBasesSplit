@@ -1,0 +1,129 @@
+<p align="center"><a href="https://github.com/litoxperaloca/LX_NPCBasesSplit"><img src=".github/img/portada.es.jpg" alt="NPC Bases Split. El mapa se sigue poblando mientras viajan." width="100%"></a></p>
+
+<p align="center">
+  <a href="https://github.com/litoxperaloca/LX_NPCBasesSplit/archive/refs/heads/main.zip"><img src=".github/img/b-zip.es.svg" alt="Descargar ZIP"></a>
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3796483217"><img src=".github/img/b-orig.es.svg" alt="Mod original"></a>
+  <a href="#mods"><img src=".github/img/b-todos.es.svg" alt="Todos los mods LX"></a>
+</p>
+
+<div align="center">
+
+[English](README.md) · **Español** · [Русский](README.ru.md)
+
+`Project Zomboid B42.21+` · `CC0` · [Novedades](CHANGELOG.md)
+
+</div>
+
+# LX NPC Bases Split-Screen Fix
+
+NPC Bases ya es cuidadoso con varios jugadores: sus bucles recorren a todos y sus handlers reciben el número de jugador. Lo que nunca contempla es que dos compartan una pantalla.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">Aparecen bases nuevas a medida que llegan a otros pueblos.</td>
+    <td width="33%" valign="top">Administración, Clanes, Expansión y Armas se abren en tu mitad.</td>
+    <td width="33%" valign="top">Todas las ventanas andan con mando.</td>
+  </tr>
+</table>
+
+<h3><img src=".github/img/t-hace.es.svg" alt="Qué hace" width="100%"></h3>
+
+- **Cuatro ventanas, cada una en la mitad que corresponde.** Administración, Clanes, Expansión y Armas de defensores se medían y se centraban contra la ventana ENTERA del juego, así que en pantalla dividida quedaban a caballo de la división o directamente se abrían en la mitad del otro jugador. Ahora cada una se abre dentro del viewport del jugador que la pidió. La de Armas de defensores apareció solo porque compartía una línea de código con la de Expansión: tenía el mismo bug y si no se me hubiera pasado.
+- **Todas las ventanas andan con mando.** Son paneles ISCollapsableWindow llenos de botones y listas: con un control no había forma de entrar. La cruceta recorre los controles, A activa, B cierra. Solo se activa para un jugador que realmente tenga un mando asignado, y la ventana suelta ese mando apenas se cierra o si algo falla: una ventana que se queda con el control te deja sin poder moverte, que es peor que no tener navegación.
+- **Las bases siguen apareciendo mientras viajás.** Esta es la razón real de que el mapa deje de sentirse vivo. NPC Bases cuenta su tope MaxBases sobre TODO el mundo: una vez que hay seis, no funda ninguna más por lejos que camines, y entre dos explorando ese cupo se gasta al doble de velocidad. Ahora el tope cuenta solo las bases que tenés CERCA, así la densidad local queda exactamente en lo que eligió el autor y el mundo que dejás atrás conserva sus asentamientos. Un techo mundial mantiene a raya una partida larga. No cuesta nada: NPC Bases ya se saltea toda base cuyo chunk no esté cargado.
+- **Los pueblos nuevos se pueblan sin hacerte esperar.** Entrás a una zona sin bases y el original igual espera seis horas de juego, y recién ahí tira un 35%: unas diecisiete horas de media antes de siquiera intentarlo, que se lee como que el mod está apagado. Mientras no haya ninguna base cerca, esa comprobación baja a dos horas. Todas las distancias mínimas que puso el autor se siguen respetando, así que no te puede aparecer una encima.
+- **Los avisos le llegan a un jugador que esté ahí.** Los avisos del mod iban a "el jugador", que en pantalla dividida no es determinístico y puede ser alguien que ya está muerto. Ahora van al primer jugador local vivo. El respaldo que decide "es mi personaje" comparaba contra esa misma llamada, lo que dejaba al jugador 2 afuera sin que se notara. Y en servidor, la limpieza de cada diez minutos barría solo alrededor del jugador 1, así que lo que dejaba el jugador 2 se quedaba ahí para siempre.
+- **No se redistribuye nada de NPC Bases.** Sus archivos se leen de tu copia instalada al cargar, se parchean en memoria y se ejecutan desde ahí. Este mod siempre corre sobre la versión de NPC Bases que tengas, y no lleva adentro nada del trabajo de su autor. Si NPC Bases se actualiza y un fragmento deja de coincidir, ese parche se omite con un aviso en console.txt y el código original corre sin cambios.
+
+<h3><img src=".github/img/t-instalar.es.svg" alt="Instalación" width="100%"></h3>
+
+**Necesita:** [NPC Bases](https://steamcommunity.com/sharedfiles/filedetails/?id=3796483217), [Bandits](https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204).
+
+1. **Bajá el ZIP.** Todavía no está en Steam: [descargalo de acá](https://github.com/litoxperaloca/LX_NPCBasesSplit/archive/refs/heads/main.zip), descomprimilo y copiá la carpeta a tus mods, como se explica más abajo. En Steam, suscribite a [NPC Bases](https://steamcommunity.com/sharedfiles/filedetails/?id=3796483217) y [Bandits](https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204).
+2. **Poné el LX abajo.** En **Mods**, en el menú principal, activá todos y dejá este después de NPC Bases y Bandits. El `mod.info` ya lo declara. Con activarlo una vez alcanza para todos los jugadores. Las partidas guardadas tienen su propia lista: cambiala también ahí.
+
+<details>
+<summary><b>Instalar a mano</b></summary>
+
+1. Descargá [el ZIP](https://github.com/litoxperaloca/LX_NPCBasesSplit/archive/refs/heads/main.zip) y descomprimilo.
+2. Cambiale el nombre a la carpeta `LX_NPCBasesSplit-main` por `LX_NPCBasesSplit` y copiala a tu carpeta de mods:
+   - Windows: `C:\Users\<vos>\Zomboid\mods\`
+   - Linux: `~/Zomboid/mods/`
+   - macOS: `~/Library/Application Support/Zomboid/mods/`
+3. Tiene que quedar `...\Zomboid\mods\LX_NPCBasesSplit\42\mod.info`. Abrí el juego, entrá a **Mods** y activalo.
+
+</details>
+
+<h3><img src=".github/img/t-opciones.es.svg" alt="Opciones" width="100%"></h3>
+
+Menú principal > Opciones > MODS > "LX NPC Bases Split": activar o desactivar "bases que te siguen", qué cuenta como cerca, el techo del mundo, y si los pueblos nuevos se pueblan más rápido. Las correcciones de pantalla dividida y mando están siempre activas y no se configuran.
+
+### Notas
+
+- **No se instala nada dentro de la carpeta de NPC Bases.** Cada parche se compara contra un fragmento exacto; si NPC Bases se actualiza y un fragmento deja de coincidir, ese parche se omite con un aviso en `console.txt` y su código original corre sin cambios. 13 cambios en 4 archivos, y cada archivo parcheado se compiló antes de publicarlo.
+- Al iniciar la partida se imprime en `console.txt` un resumen de cuántos cambios se aplicaron. Vale la pena mirarlo la primera vez.
+- **"Bases que te siguen" es lo único acá que cambia el equilibrio del original**, y es una opción que podés apagar. Todo lo demás es corrección: sin eso, esas ventanas y esos avisos estaban rotos en pantalla dividida. En un servidor dedicado la lógica de bases queda exactamente como la escribió el autor.
+- Debe cargar **después** de NPC Bases, que a su vez necesita Bandits. El `mod.info` ya lo declara.
+- El crédito a quien corresponde: NPC Bases es de Shaint y el motor de NPCs Bandits es de Slayer. Ninguno es mío, y ninguno declara licencia: por eso mismo no se copia nada de ellos dentro de este mod.
+
+<a name="mods"></a>
+
+<h3><img src=".github/img/t-suite.es.svg" alt="Más mods para dos" width="100%"></h3>
+
+**Los mods preguntan por «el jugador». Siempre contesta el 1.** La pantalla dividida es la modalidad con más bugs de la B42 estable, y los mods que valen la pena están pensados para un jugador o para online. Con mando es peor: el apuntado nuevo ni siquiera deja dispararle a un zombi en el suelo. Los mods LX cierran esa brecha. Cada uno funciona por separado: instalá solo los que precises.
+
+<p align="center">
+<a href="https://github.com/litoxperaloca/LX_SplitAim"><img src=".github/img/m-split-aim.jpg" alt="Split Aim. Volvé a pegarle al que está en el piso." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_BanditsSplit"><img src=".github/img/m-bandits-split.jpg" alt="Bandits Split. Los bandidos ya saben que son dos." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_Extraction_mode_Splitscreen_gamepad"><img src=".github/img/m-extraction.jpg" alt="Extraction Mode. Entren los dos. Salgan los dos." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_ALifeSplit"><img src=".github/img/m-a-life-split.jpg" alt="A-Life Split. Los NPC ven a los dos. Y actúan en consecuencia." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_CoopFixes"><img src=".github/img/m-coop-fixes.jpg" alt="Co-op Fixes. El parche que hay que poner primero." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_HeliPackSplit"><img src=".github/img/m-heli-pack.jpg" alt="Heli Pack Split. El jugador 2 también vuela." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_JOYRIDE"><img src=".github/img/m-joyride.jpg" alt="Joyride Split. Uno maneja. El otro dispara desde el techo." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_CONTEXTMENU_BUILDING"><img src=".github/img/m-quick-build.jpg" alt="Quick Build. Construí sin abrir la ventana gigante." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_WELCOME_PACKAGE"><img src=".github/img/m-starter-kit.jpg" alt="Starter Kit. Escopeta, machete y mochila desde el minuto uno." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE"><img src=".github/img/m-skills-boost.jpg" alt="Skills Boost. Arrancá peleando, no subiendo niveles." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_NextGenNPCSplit"><img src=".github/img/m-nextgen-npc.jpg" alt="NextGen NPC Split. Amy cocina para los dos." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_ReviveFriend"><img src=".github/img/m-revive-friend.jpg" alt="Revive Friend Split. Un botón para levantar a tu amigo." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_YoTeLlevo"><img src=".github/img/m-yo-te-llevo.jpg" alt="Yo Te Llevo Split. Herido en la pierna, al hombro del otro." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_LAST_HOSPITAL"><img src=".github/img/m-last-hospital.jpg" alt="Last Hospital Split. La misma historia, contada a los dos." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_TheodoreSplit"><img src=".github/img/m-theodore.jpg" alt="Theodore Split. Tu hijo por fin los ve a los dos." width="15%"></a>
+<img src=".github/img/m-npc-bases-aca.jpg" alt="NPC Bases Split. El mapa se sigue poblando mientras viajan." width="15%">
+<a href="https://github.com/litoxperaloca/LX_HydeCoSplit"><img src=".github/img/m-underground.jpg" alt="Knox Underground Split. Bajen los dos. Cada uno con su máscara." width="15%"></a>
+<a href="https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER"><img src=".github/img/m-texture-optimizer.jpg" alt="Texture Optimizer. Aparece un auto y la pantalla no se congela." width="15%"></a>
+</p>
+
+<details>
+<summary><b>Qué hace cada uno</b></summary>
+
+- [LX Split Aim](https://github.com/litoxperaloca/LX_SplitAim). Volvé a pegarle al que está en el piso.
+- [LX Bandits Split-Screen Fix](https://github.com/litoxperaloca/LX_BanditsSplit). Los bandidos ya saben que son dos.
+- [LX Extraction Mode Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_Extraction_mode_Splitscreen_gamepad). Entren los dos. Salgan los dos.
+- [LX A-Life Split-Screen Fix](https://github.com/litoxperaloca/LX_ALifeSplit). Los NPC ven a los dos. Y actúan en consecuencia.
+- [LX Coop Fixes](https://github.com/litoxperaloca/LX_CoopFixes). El parche que hay que poner primero.
+- [LX Heli Pack Split-Screen Fix](https://github.com/litoxperaloca/LX_HeliPackSplit). El jugador 2 también vuela.
+- [LX Joyride Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_JOYRIDE). Uno maneja. El otro dispara desde el techo.
+- [LX Split-Screen Quick Build](https://github.com/litoxperaloca/LX_SPLITSCREEN_CONTEXTMENU_BUILDING). Construí sin abrir la ventana gigante.
+- [LX Split-Screen Welcome Package](https://github.com/litoxperaloca/LX_SPLITSCREEN_WELCOME_PACKAGE). Escopeta, machete y mochila desde el minuto uno.
+- [LX Split-Screen Skills Boost](https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE). Arrancá peleando, no subiendo niveles.
+- [LX NextGen NPC Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_NextGenNPCSplit). Amy cocina para los dos.
+- [LX Revive Friend Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_ReviveFriend). Un botón para levantar a tu amigo.
+- [LX Yo Te Llevo Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_YoTeLlevo). Herido en la pierna, al hombro del otro.
+- [LX Last Hospital Split-Screen + Gamepad](https://github.com/litoxperaloca/LX_SPLITSCREEN_GAMEPAD_LAST_HOSPITAL). La misma historia, contada a los dos.
+- [LX Theodore Split-Screen Fix](https://github.com/litoxperaloca/LX_TheodoreSplit). Tu hijo por fin los ve a los dos.
+- [LX HydeCo Underground Split-Screen Fix](https://github.com/litoxperaloca/LX_HydeCoSplit). Bajen los dos. Cada uno con su máscara.
+- [LX Split-Screen Texture Optimizer](https://github.com/litoxperaloca/LX_SPLITSCREEN_TEXTURE_OPTIMIZER). Aparece un auto y la pantalla no se congela.
+
+</details>
+
+¿Encontraste un error? [Contalo acá](https://github.com/litoxperaloca/LX_NPCBasesSplit/issues) y sumá el final de tu archivo `console.txt`.
+
+Si estos mods te arreglaron el coop, podés invitarme un café.
+
+<a href="https://ko-fi.com/T2O829VMQJ"><img src=".github/img/b-cafe.es.svg" alt="Invitame un café"></a>
+
+### Licencia
+
+**CC0 1.0 Universal**, dominio público. Hacé lo que quieras: copialo, modificalo, metelo en un modpack, publicalo, vendelo. No hace falta permiso ni crédito (aunque siempre se agradece). Ver [`LICENSE`](LICENSE).
+
+<p align="center"><sub>Mods hechos por <a href="https://github.com/litoxperaloca">litoxperaloca</a>, sin relación con The Indie Stone. Project Zomboid es de ellos y cada mod original es de su autor.</sub></p>
